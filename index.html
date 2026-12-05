@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЧИСТО35 — клининг в Красноярске</title>
+<meta name="description" content="Уборка квартир и офисов в Красноярске: поддерживающая, генеральная, после ремонта. Выезд в день обращения, фиксированная цена.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7FAFC; --bg2:#FFFFFF; --bg3:#EAF3FA;
+  --text:#16232E; --muted:#6B7C8C;
+  --accent:#4FA3E3; --accent-d:#2E7CBB;
+  --line:#DDE8F1;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'Manrope',-apple-system,'Segoe UI',Arial,sans-serif;
+  font-size:17px; line-height:1.6; overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+
+/* ===== header ===== */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  transition:background .25s, box-shadow .25s, padding .25s;
+  padding:18px 0;
+}
+header.on{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);padding:10px 0}
+.hd{display:flex;align-items:center;gap:24px}
+.logo{font-family:'Unbounded',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500}
+nav a{color:#3B4B59;transition:color .2s}
+nav a:hover{color:var(--accent-d)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--accent);color:#fff;border-radius:999px;
+  padding:13px 26px;font-weight:600;font-size:15px;
+  transition:background .2s, transform .2s; border:none; cursor:pointer;
+}
+.btn:hover{background:var(--accent-d);transform:translateY(-1px)}
+.btn.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.24)}
+.hd .btn{padding:11px 22px}
+.burger{display:none;background:none;border:none;font-size:26px;line-height:1;cursor:pointer;color:var(--text)}
+
+/* ===== hero ===== */
+.hero{
+  position:relative;min-height:92vh;display:flex;align-items:center;
+  padding:120px 0 70px;color:#fff;isolation:isolate;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:-2;
+  background:url('img/hero.jpg') center/cover no-repeat;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(105deg,rgba(8,20,32,.86) 0%,rgba(8,20,32,.62) 45%,rgba(8,20,32,.35) 100%);
+}
+.hero h1{
+  font-family:'Unbounded',sans-serif;font-weight:700;
+  font-size:clamp(34px,5.4vw,62px);line-height:1.06;letter-spacing:-.03em;
+  max-width:15ch;margin-bottom:22px;
+}
+.hero p{font-size:clamp(16px,1.6vw,19px);color:#D7E4EE;max-width:46ch;margin-bottom:34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+.facts{display:flex;gap:56px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.22);padding-top:26px;max-width:640px}
+.fact b{display:block;font-family:'Unbounded',sans-serif;font-size:30px;font-weight:600;letter-spacing:-.02em;color:#fff}
+.fact span{font-size:14px;color:#AFC4D6}
+
+/* ===== sections ===== */
+section{padding:86px 0}
+.tag{
+  display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent-d);margin-bottom:14px;
+}
+h2{
+  font-family:'Unbounded',sans-serif;font-weight:600;
+  font-size:clamp(26px,3.4vw,40px);line-height:1.14;letter-spacing:-.025em;
+  margin-bottom:14px;max-width:20ch;
+}
+.sub{color:var(--muted);max-width:58ch;margin-bottom:44px;font-size:17px}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{
+  background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .25s, box-shadow .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(22,35,46,.09)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.card .body{padding:22px 22px 24px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:8px;letter-spacing:-.01em}
+.card p{font-size:15px;color:var(--muted);margin-bottom:16px}
+.price{font-family:'Unbounded',sans-serif;font-weight:600;font-size:17px;color:var(--accent-d)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal figure{position:relative;border-radius:12px;overflow:hidden;background:var(--bg3)}
+.gal img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:24px 14px 12px;
+  font-size:13px;color:#fff;line-height:1.3;
+  background:linear-gradient(to top,rgba(8,20,32,.88),transparent);
+}
+.gal figure.wide{grid-column:span 2}
+.gal figure.wide img{aspect-ratio:2/1}
+
+/* prices */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{
+  background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:32px 28px;display:flex;flex-direction:column;
+}
+.plan.best{border:2px solid var(--accent);position:relative;box-shadow:0 20px 44px rgba(79,163,227,.16)}
+.plan.best::before{
+  content:'выбирают чаще';position:absolute;top:-13px;left:28px;
+  background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;
+}
+.plan h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.plan .desc{font-size:14px;color:var(--muted);margin-bottom:20px}
+.plan .sum{font-family:'Unbounded',sans-serif;font-size:28px;font-weight:600;letter-spacing:-.02em;margin-bottom:20px}
+.plan ul{list-style:none;font-size:15px;display:grid;gap:10px;margin-bottom:26px}
+.plan li{padding-left:24px;position:relative;color:#3B4B59}
+.plan li::before{content:'';position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.plan .btn{margin-top:auto;width:100%}
+
+/* calculator */
+.calc{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:34px;display:grid;grid-template-columns:1.1fr .9fr;gap:38px}
+.field{margin-bottom:22px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:9px}
+.field input[type=range]{width:100%;accent-color:var(--accent)}
+.field .val{font-family:'Unbounded',sans-serif;font-size:20px;font-weight:600;color:var(--accent-d)}
+.opts{display:grid;gap:8px}
+.opt{
+  display:flex;align-items:center;gap:11px;padding:12px 15px;
+  border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px;
+  transition:border-color .2s, background .2s;
+}
+.opt:hover{border-color:#BBD8EC}
+.opt input{accent-color:var(--accent);width:17px;height:17px}
+.opt.on{border-color:var(--accent);background:var(--bg3)}
+.total{background:var(--bg3);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;justify-content:center}
+.total .lbl{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.total .num{font-family:'Unbounded',sans-serif;font-size:38px;font-weight:600;letter-spacing:-.03em;color:var(--text);margin-bottom:4px}
+.total .hint{font-size:13px;color:var(--muted);margin-bottom:22px}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details summary{
+  cursor:pointer;font-weight:600;font-size:17px;list-style:none;
+  display:flex;justify-content:space-between;gap:20px;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:'+';font-size:22px;color:var(--accent);line-height:1}
+details[open] summary::after{content:'−'}
+details p{margin-top:12px;color:var(--muted);font-size:15.5px;max-width:70ch}
+
+/* final */
+.final{
+  position:relative;border-radius:24px;overflow:hidden;color:#fff;
+  padding:76px 48px;text-align:center;isolation:isolate;
+}
+.final::before{content:'';position:absolute;inset:0;z-index:-2;background:url('img/service3.jpg') center/cover no-repeat}
+.final::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(8,20,32,.8),rgba(8,20,32,.9))}
+.final h2{color:#fff;margin:0 auto 16px;max-width:18ch}
+.final p{color:#D7E4EE;margin-bottom:30px;max-width:52ch;margin-inline:auto}
+.final .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* footer */
+footer{background:#0E1B26;color:#96A9B9;padding:52px 0 34px;margin-top:86px;font-size:14.5px}
+.fgrid{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;margin-bottom:34px}
+footer .logo{color:#fff;margin-bottom:10px;display:block}
+footer a:hover{color:#fff}
+.fcol h4{color:#fff;font-size:14px;font-weight:700;margin-bottom:10px;letter-spacing:.02em}
+.fcol p{margin-bottom:6px}
+.fbot{border-top:1px solid #1E2F3E;padding-top:20px;font-size:13px;color:#6D8496;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s, transform .6s}
+.rv.on{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .grid,.plans{grid-template-columns:1fr 1fr}
+  .calc{grid-template-columns:1fr}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .gal figure.wide{grid-column:span 2}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:8px 20px 18px;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+  nav.open{display:flex}
+  nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+  .burger{display:block;margin-left:auto}
+  .hd .btn{display:none}
+  .grid,.plans{grid-template-columns:1fr}
+  section{padding:60px 0}
+  .hero{min-height:auto;padding:110px 0 60px}
+  .hero .cta{flex-direction:column;align-items:stretch}
+  .hero .cta .btn{width:100%}
+  .facts{gap:28px}
+  .fact b{font-size:24px}
+  .calc{padding:24px}
+  .final{padding:56px 22px;border-radius:18px}
+  .gal{gap:10px}
+  footer{margin-top:60px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap hd">
+    <a href="#" class="logo">ЧИСТО<span>35</span></a>
+    <nav id="nav">
+      <a href="#services">Услуги</a>
+      <a href="#gallery">Работы</a>
+      <a href="#prices">Цены</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn" href="https://t.me/IXOX0IX0X0" target="_blank" rel="noopener">Позвонить мне</a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Уборка, после которой не хочется ничего переделывать</h1>
+    <p>Квартиры, офисы и объекты после ремонта в Красноярске. Приезжаем со своей химией и техникой, цену называем до выезда.</p>
+    <div class="cta">
+      <a class="btn" href="https://t.me/IXOX0IX0X0" target="_blank" rel="noopener">Рассчитать уборку</a>
+      <a class="btn ghost" href="https://vk.ru/id612269780" target="_blank" rel="noopener">Написать в ВК</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>2 ч</b><span>средняя уборка квартиры</span></div>
+      <div class="fact"><b>от 2 500 ₽</b><span>поддерживающая уборка</span></div>
+      <div class="fact"><b>7 дней</b><span>работаем без выходных</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <span class="tag">Услуги</span>
+    <h2>Что убираем</h2>
+    <p class="sub">Пять форматов — от быстрой поддерживающей уборки до сдачи объекта после ремонта.</p>
+    <div class="grid">
+      <article class="card rv">
+        <img src="img/service1.jpg" alt="Генеральная уборка кухни" width="800" height="500" loading="lazy">
+        <div class="body">
+          <h3>Квартира под ключ</h3>
+          <p>Пыль, полы, санузел, кухня, вынос мусора.</p>
+          <div class="price">от 3 500 ₽</div>
+        </div>
+      </article>
+      <article class="card rv">
+        <img src="img/service2.jpg" alt="Уборка офиса" width="800" height="500" loading="lazy">
+        <div class="body">
+          <h3>Офисы и кабинеты</h3>
+          <p>Ежедневно или по графику, до начала рабочего дня.</p>
+          <div class="price">от 60 ₽/м²</div>
+        </div>
+      </article>
+      <article class="card rv">
+        <img src="img/service3.jpg" alt="Уборка санузла" width="800" height="500" loading="lazy">
+        <div class="body">
+          <h3>Генеральная уборка</h3>
+          <p>С вымыванием шкафов, техники, труднодоступных мест.</p>
+          <div class="price">от 6 500 ₽</div>
+        </div>
+      </article>
+      <article class="card rv">
+        <img src="img/service4.jpg" alt="Мытьё окон" width="800" height="500" loading="lazy">
+        <div class="body">
+          <h3>Окна и балконы</h3>
+          <p>Стёкла, рамы, подоконники, откосы с двух сторон.</p>
+          <div class="price">от 400 ₽/окно</div>
+        </div>
+      </article>
+      <article class="card rv">
+        <img src="img/service5.jpg" alt="Химчистка дивана" width="800" height="500" loading="lazy">
+        <div class="body">
+          <h3>Химчистка мебели</h3>
+          <p>Диваны, кресла, матрасы, ковры — экстракторной машиной.</p>
+          <div class="price">от 1 500 ₽</div>
+        </div>
+      </article>
+      <article class="card rv">
+        <img src="img/hero.jpg" alt="Уборка после ремонта" width="800" height="500" loading="lazy">
+        <div class="body">
+          <h3>После ремонта</h3>
+          <p>Строительная пыль, следы краски и клея, мусор.</p>
+          <div class="price">от 250 ₽/м²</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" style="background:var(--bg2)">
+  <div class="wrap">
+    <span class="tag">Работы</span>
+    <h2>Как это выглядит</h2>
+    <p class="sub">Кадры с объектов — без фильтров и постановки.</p>
+    <div class="gal">
+      <figure class="wide rv">
+        <img src="img/hero.jpg" alt="Гостиная после уборки" loading="lazy">
+        <figcaption>Гостиная, 28 м² · генеральная</figcaption>
+      </figure>
+      <figure class="rv">
+        <img src="img/service1.jpg" alt="Кухня после уборки" loading="lazy">
+        <figcaption>Кухня · поддерживающая</figcaption>
+      </figure>
+      <figure class="rv">
+        <img src="img/service3.jpg" alt="Санузел после уборки" loading="lazy">
+        <figcaption>Санузел · генеральная</figcaption>
+      </figure>
+      <figure class="rv">
+        <img src="img/service2.jpg" alt="Офис после уборки" loading="lazy">
+        <figcaption>Офис, 140 м² · по графику</figcaption>
+      </figure>
+      <figure class="rv">
+        <img src="img/service4.jpg" alt="Окна после мытья" loading="lazy">
+        <figcaption>Панорамные окна · 6 створок</figcaption>
+      </figure>
+      <figure class="rv">
+        <img src="img/service5.jpg" alt="Диван после химчистки" loading="lazy">
+        <figcaption>Диван · химчистка</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <span class="tag">Цены</span>
+    <h2>Сколько стоит</h2>
+    <p class="sub">Цена фиксируется до выезда. Доплаты только за то, что обсудили заранее.</p>
+    <div class="plans">
+      <article class="plan rv">
+        <h3>Поддерживающая</h3>
+        <p class="desc">Раз в неделю или по запросу</p>
+        <div class="sum">от 2 500 ₽</div>
+        <ul>
+          <li>Полы и пыль</li>
+          <li>Санузел и кухня</li>
+          <li>Вынос мусора</li>
+          <li>1–2 часа работы</li>
+        </ul>
+        <a class="btn" href="https://t.me/IXOX0IX0X0" target="_blank" rel="noopener">Заказать</a>
+      </article>
+      <article class="plan best rv">
+        <h3>Генеральная</h3>
+        <p class="desc">Раз в сезон, перед приездом гостей</p>
+        <div class="sum">от 6 500 ₽</div>
+        <ul>
+          <li>Всё из поддерживающей</li>
+          <li>Шкафы и техника внутри</li>
+          <li>Плинтусы, двери, люстры</li>
+          <li>Балкон по желанию</li>
+        </ul>
+        <a class="btn" href="https://t.me/IXOX0IX0X0" target="_blank" rel="noopener">Заказать</a>
+      </article>
+      <article class="plan rv">
+        <h3>После ремонта</h3>
+        <p class="desc">Перед сдачей объекта</p>
+        <div class="sum">от 250 ₽/м²</div>
+        <ul>
+          <li>Строительная пыль</li>
+          <li>Следы краски и клея</li>
+          <li>Окна и радиаторы</li>
+          <li>Вывоз мусора</li>
+        </ul>
+        <a class="btn" href="https://t.me/IXOX0IX0X0" target="_blank" rel="noopener">Заказать</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="calc" style="background:var(--bg2)">
+  <div class="wrap">
+    <span class="tag">Калькулятор</span>
+    <h2>Посчитайте сами</h2>
+    <p class="sub">Двигайте площадь, выбирайте тип уборки — цена пересчитывается сразу.</p>
+    <div class="calc">
+      <div>
+        <div class="field">
+          <label for="area">Площадь, м² — <span class="val" id="areaVal">45</span></label>
+          <input type="range" id="area" min="15" max="200" step="5" value="45">
+        </div>
+        <div class="field">
+          <label>Тип уборки</label>
+          <div class="opts" id="types">
+            <label class="opt on"><input type="radio" name="type" value="110" checked> Поддерживающая — 110 ₽/м²</label>
+            <label class="opt"><input type="radio" name="type" value="165"> Генеральная — 165 ₽/м²</label>
+            <label class="opt"><input type="radio" name="type" value="250"> После ремонта — 250 ₽/м²</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Дополнительно</label>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" id="windows" value="1600"> Окна, 4 створки — +1 600 ₽</label>
+            <label class="opt"><input type="checkbox" id="sofa" value="1500"> Химчистка дивана — +1 500 ₽</label>
+          </div>
+        </div>
+      </div>
+      <div class="total">
+        <div class="lbl">Примерная стоимость</div>
+        <div class="num" id="total">4 950 ₽</div>
+        <div class="hint">Минимальный заказ — 2 500 ₽</div>
+        <a class="btn" href="https://t.me/IXOX0IX0X0" target="_blank" rel="noopener">Записаться на уборку</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <span class="tag">Вопросы</span>
+    <h2>Частое</h2>
+    <p class="sub">Если ответа нет — напишите, ответим в течение дня.</p>
+    <div style="max-width:820px">
+      <details class="rv">
+        <summary>Нужно ли покупать химию и тряпки?</summary>
+        <p>Нет. Приезжаем со своей химией, тряпками и техникой. Вам не нужно ничего готовить и покупать.</p>
+      </details>
+      <details class="rv">
+        <summary>Что нужно убрать до прихода уборщика?</summary>
+        <p>Личные вещи и ценные предметы. Всё остальное — наша работа. Если есть хрупкие вещи, скажите заранее.</p>
+      </details>
+      <details class="rv">
+        <summary>Сколько длится генеральная уборка?</summary>
+        <p>Квартира 1–2 комнаты — 3–4 часа. Трёхкомнатная или после ремонта — до 6 часов. Точное время назовём при расчёте.</p>
+      </details>
+      <details class="rv">
+        <summary>Что если что-то не понравится?</summary>
+        <p>Показывайте сразу на месте — переделаем в тот же день без доплаты. Это прописано в договоре.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="final">
+    <h2>Освободите выходные</h2>
+    <p>Оставьте заявку — рассчитаем стоимость и предложим ближайшее время. Выезд возможен уже сегодня.</p>
+    <div class="cta">
+      <a class="btn" href="https://t.me/IXOX0IX0X0" target="_blank" rel="noopener">Написать в Telegram</a>
+      <a class="btn ghost" href="https://vk.ru/id612269780" target="_blank" rel="noopener">Написать в ВК</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <span class="logo">ЧИСТО<span style="color:var(--accent)">35</span></span>
+        <p>Клининг в Красноярске</p>
+      </div>
+      <div class="fcol">
+        <h4>Услуги</h4>
+        <p><a href="#services">Квартиры</a></p>
+        <p><a href="#services">Офисы</a></p>
+        <p><a href="#services">После ремонта</a></p>
+      </div>
+      <div class="fcol">
+        <h4>Связь</h4>
+        <p><a href="https://t.me/IXOX0IX0X0" target="_blank" rel="noopener">Telegram</a></p>
+        <p><a href="https://vk.ru/id612269780" target="_blank" rel="noopener">ВКонтакте</a></p>
+      </div>
+      <div class="fcol">
+        <h4>Время</h4>
+        <p>Ежедневно, 8:00–21:00</p>
+        <p>Красноярск и пригород</p>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 ЧИСТО35</span>
+      <span>Демо-макет студии VLP</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var hd = document.getElementById('hd');
+  window.addEventListener('scroll', function(){
+    hd.classList.toggle('on', window.scrollY > 40);
+  }, {passive:true});
+
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  burger.addEventListener('click', function(){ nav.classList.toggle('open'); });
+  nav.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') nav.classList.remove('open');
+  });
+
+  var area = document.getElementById('area');
+  var areaVal = document.getElementById('areaVal');
+  var total = document.getElementById('total');
+  var windowsEl = document.getElementById('windows');
+  var sofaEl = document.getElementById('sofa');
+
+  function rate(){
+    var r = document.querySelector('input[name="type"]:checked');
+    return r ? +r.value : 110;
+  }
+
+  function money(n){
+    return n.toLocaleString('ru-RU').replace(/,/g,' ') + ' ₽';
+  }
+
+  function recalc(){
+    var sum = +area.value * rate();
+    if (windowsEl.checked) sum += +windowsEl.value;
+    if (sofaEl.checked) sum += +sofaEl.value;
+    if (sum < 2500) sum = 2500;
+    areaVal.textContent = area.value;
+    total.textContent = money(sum);
+  }
+
+  area.addEventListener('input', recalc);
+
+  document.querySelectorAll('input[name="type"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      document.querySelectorAll('#types .opt').forEach(function(o){
+        o.classList.toggle('on', o.querySelector('input').checked);
+      });
+      recalc();
+    });
+  });
+
+  windowsEl.addEventListener('change', function(){
+    windowsEl.closest('.opt').classList.toggle('on', windowsEl.checked);
+    recalc();
+  });
+  sofaEl.addEventListener('change', function(){
+    sofaEl.closest('.opt').classList.toggle('on', sofaEl.checked);
+    recalc();
+  });
+
+  recalc();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('on'); });
+  }
+})();
+</script>
+</body>
+</html>
